@@ -1,0 +1,161 @@
+/* CSS Variables for Theming */
+:root {
+    --bg-color: #004d4d; /* Dark Teal */
+    --text-color: #e0e0e0;
+    --primary-color: #00ffff; /* Cyan */
+    --secondary-color: #ff69b4; /* Hot Pink */
+    --header-bg-color: rgba(0, 0, 0, 0.5);
+    --card-bg-color: #003333;
+}
+
+/* Basic Reset and Typography */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+h1, h2, h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Header and Navigation */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: var(--header-bg-color);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+header nav ul {
+    display: flex;
+    gap: 1.5rem;
+}
+
+header nav a {
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+header nav a:hover {
+    color: var(--primary-color);
+}
+
+/* Theme Toggle Button */
+#theme-toggle {
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#theme-toggle:hover {
+    background-color: var(--secondary-color);
+}
+
+
+/* Main Content and Sections */
+main {
+    padding-top: 80px; /* Offset for fixed header */
+}
+
+section {
+    padding: 4rem 2rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-bottom: 1px solid var(--primary-color);
+}
+
+section:last-child {
+    border-bottom: none;
+}
+
+#home h1 {
+    font-size: 3rem;
+}
+
+/* Project Cards */
+#projects {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.project-card {
+    background-color: var(--card-bg-color);
+    padding: 2rem;
+    margin: 1rem;
+    border-radius: 10px;
+    width: 80%;
+    max-width: 600px;
+    border: 1px solid var(--primary-color);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    background-color: var(--header-bg-color);
+}
+
+/* Light Mode Styles */
+html.light {
+    --bg-color: #f0f8ff; /* Alice Blue */
+    --text-color: #1a1a1a; /* Nearly Black */
+    --primary-color: #008080; /* Teal */
+    --secondary-color: #ff1493; /* Deep Pink */
+    --header-bg-color: rgba(255, 255, 255, 0.8);
+    --card-bg-color: #ffffff;
+}
+
+html.light #theme-toggle {
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+}
+
+html.light #theme-toggle:hover {
+    background-color: var(--secondary-color);
+}
+
+html.light .project-card {
+    border: 1px solid #ddd;
+}
